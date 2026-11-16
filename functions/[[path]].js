@@ -1,5 +1,5 @@
 export async function onRequest({ request }) {
-  const upstream = "https://你的worker名字.xxx.workers.dev";
+  const upstream = "https://noname.yeesite.workers.dev";
   const upgrade = request.headers.get("Upgrade");
 
   if (upgrade !== "websocket") {
