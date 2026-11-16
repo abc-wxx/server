@@ -8,10 +8,17 @@ export async function onRequest({ request }) {
 
   const url = new URL(request.url);
   const targetUrl = new URL(upstream + url.pathname + url.search);
+
+  // 复制全部请求头，保留 websocket 必须的头
+  const headers = new Headers(request.headers);
   const newReq = new Request(targetUrl, {
     method: request.method,
-    headers: new Headers(request.headers),
+    headers: headers,
     body: request.body,
+    redirect: "manual"
   });
-  return fetch(newReq);
+
+  const res = await fetch(newReq);
+  // 必须把101握手响应原样返回给浏览器
+  return res;
 }
